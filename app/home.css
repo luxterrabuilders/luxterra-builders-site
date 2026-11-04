@@ -54,7 +54,7 @@ body {
       linear-gradient(
         to bottom,
         rgba(2, 6, 23, 0.93) 0%,
-        rgba(2, 6, 23, 0.88) 55%,
+        rgba(2, 6, 23, 0.93) 55%,
         rgba(2, 6, 23, 0.95) 100%
       ),
       url("/dignowity-front-elevation-twilight.jpg");
@@ -79,7 +79,8 @@ body {
   font-size: 0.9rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #9ca3af;
+  color: #e2e8f0;
+  text-shadow: 0 1px 10px rgba(2, 6, 23, 0.85);
   margin-bottom: 14px;
 }
 
@@ -94,7 +95,8 @@ body {
 .hero-sub {
   font-size: 1.09rem;
   line-height: 1.65;
-  color: #e5e7eb;
+  color: #f1f5f9;
+  text-shadow: 0 1px 12px rgba(2, 6, 23, 0.9);
   margin-bottom: 28px;
 }
 
@@ -154,13 +156,16 @@ body {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: #9ca3af;
+  color: #cbd5e1;
+  text-shadow: 0 1px 10px rgba(2, 6, 23, 0.85);
   margin-bottom: 4px;
 }
 
 .hero-metric-value {
   font-size: 0.95rem;
   font-weight: 500;
+  color: #f9fafb;
+  text-shadow: 0 1px 10px rgba(2, 6, 23, 0.85);
 }
 
 .hero-metric-rating {
@@ -874,3 +879,55 @@ body {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+/* ---------- Service links in the hero ----------
+   The three service cards further down the page carry no link, and the only
+   routes to the service pages sat ~2,700px down. These put all four one tap
+   from the top on every screen size. */
+
+.hero-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.hero-services a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;             /* comfortable tap target on a phone */
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(2, 6, 23, 0.55);
+  color: #f9fafb;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(2px);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.hero-services a:hover,
+.hero-services a:focus-visible {
+  border-color: #facc15;
+  color: #facc15;
+}
+
+@media (max-width: 640px) {
+  .hero-services { gap: 0.5rem; }
+  .hero-services a { font-size: 0.85rem; padding: 0.5rem 0.85rem; }
+}
+
+.home-services-card-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: #facc15;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.home-services-card-link:hover,
+.home-services-card-link:focus-visible { text-decoration: underline; }

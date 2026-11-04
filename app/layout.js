@@ -6,6 +6,7 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import SiteFooter from "./components/SiteFooter";
 import MobileActionBar from "./components/MobileActionBar";
+import CallTracking from "./components/CallTracking";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import {
   SITE_URL,
@@ -134,6 +135,7 @@ export default function RootLayout({ children }) {
 
         <SiteFooter />
         <MobileActionBar />
+        <CallTracking />
 
         <script
           type="application/ld+json"

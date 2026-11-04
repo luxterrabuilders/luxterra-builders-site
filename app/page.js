@@ -13,9 +13,9 @@ export const metadata = {
   // Next.js only applies the layout's title template to CHILD segments, and
   // the homepage shares the root segment with the layout - so this title has
   // to carry the brand itself or the homepage ships without it.
-  title: "San Antonio Design–Build Contractor | Luxterra Builders",
+  title: "San Antonio Custom Homes & Construction | Luxterra Builders",
   description:
-    "Custom homes, commercial, and multifamily projects in San Antonio with clear budgets, realistic schedules, and weekly communication.",
+    "Build a custom home, ADU or investment property in San Antonio. Explore Luxterra's projects, construction process and consultation options.",
 };
 
 export default function HomePage() {
@@ -29,23 +29,32 @@ export default function HomePage() {
       <p className="hero-kicker">San Antonio • Design–Build Contractor</p>
 
       <h1 className="hero-title">
-        Building custom homes and investment properties with owner-level thinking.
+        Custom homes and investment properties built in San Antonio.
       </h1>
 
       <p className="hero-sub">
-        Custom homes, ADUs, and small multifamily projects delivered with clear budgets,
-        realistic schedules, and weekly communication—so you don&apos;t have to babysit
-        the build.
+        From your lot and early plans to permits and construction, work directly
+        with Luxterra to define the scope, budget and next steps.
       </p>
 
       <div className="hero-ctas">
         <a href="/quote" className="hero-cta hero-cta-primary">
-          Get a Free Quote
+          Discuss My Project
         </a>
         <a href="/services" className="hero-cta hero-cta-secondary">
           View Services
         </a>
       </div>
+
+      {/* Direct routes to the four service pages, above the fold. Until now the
+          only links to them sat ~2,700px down the page, and the three service
+          cards in the section below carried no link at all. */}
+      <nav className="hero-services" aria-label="Services">
+        <a href="/custom-home-builder-san-antonio?service=custom-home">Custom Homes</a>
+        <a href="/multifamily-contractor-san-antonio?service=multifamily">Duplexes &amp; Small Multifamily</a>
+        <a href="/adu-builder-san-antonio?service=adu">ADUs</a>
+        <a href="/commercial-contractor-san-antonio?service=commercial">Commercial &amp; Industrial</a>
+      </nav>
 
       <div className="hero-metrics">
         {/* This slot used to read "5+ years". Against builders advertising
@@ -136,6 +145,9 @@ export default function HomePage() {
           <li>Architect &amp; structural engineer coordination</li>
           <li>Exterior &amp; interior finish guidance</li>
         </ul>
+        <a className="home-services-card-link" href="/custom-home-builder-san-antonio?service=custom-home">
+          Custom homes in San Antonio &rarr;
+        </a>
       </article>
 
       {/* Commercial & Industrial */}
@@ -161,6 +173,9 @@ export default function HomePage() {
           <li>Lab and specialized use spaces</li>
           <li>Code compliance, inspections, and city coordination</li>
         </ul>
+        <a className="home-services-card-link" href="/commercial-contractor-san-antonio?service=commercial">
+          Commercial &amp; industrial work &rarr;
+        </a>
       </article>
 
       {/* Multifamily & ADUs */}
@@ -186,6 +201,9 @@ export default function HomePage() {
           <li>Additions &amp; structural changes</li>
           <li>Layout changes for rental efficiency</li>
         </ul>
+        <a className="home-services-card-link" href="/multifamily-contractor-san-antonio?service=multifamily">
+          Duplexes &amp; small multifamily &rarr;
+        </a>
       </article>
     </div>
   </div>

@@ -266,3 +266,50 @@
     width: 100%;
   }
 }
+
+/* ---------- "Before we price your project" ---------- */
+
+.multifamily-intake-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem 1.75rem;
+}
+
+.multifamily-intake-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+.multifamily-intake-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #facc15;
+}
+
+.multifamily-intake-list strong { color: #f9fafb; }
+
+.multifamily-intake-note {
+  padding: 1.1rem 1.35rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.5);
+  color: #94a3b8;
+  line-height: 1.7;
+  max-width: 760px;
+}
+
+.multifamily-proof-note {
+  margin-top: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.7;
+}

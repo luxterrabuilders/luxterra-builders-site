@@ -12,6 +12,11 @@
 
 import { NextResponse } from "next/server";
 import { checkRateLimit, pruneRateLimit } from "../../lib/rateLimit";
+
+// Trim and cap any client-supplied string before it reaches an email or a log.
+function str(v, max) {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
 import {
   validateLead,
   isHighIntent,
@@ -171,7 +176,8 @@ export async function POST(request) {
   }
 
   // --- Validation ---
-  const { valid, errors, data } = validateLead(body);
+  const variant = body.variant === "full" ? "full" : "short";
+  const { valid, errors, data } = validateLead(body, variant);
   if (!valid) {
     if (isFormPost) {
       const list = Object.values(errors).join(" ");
@@ -190,6 +196,17 @@ export async function POST(request) {
       timeStyle: "short",
     }),
     sourcePage: typeof body.sourcePage === "string" ? body.sourcePage.slice(0, 120) : "website",
+    variant,
+    // How they found us. Captured on the client at first touch and carried
+    // through to the lead email, so a lead can be attributed without joining
+    // anything to Analytics. No personal data here - campaign fields only.
+    landingPage: str(body.landingPage, 200),
+    referrer: str(body.referrer, 200),
+    utmSource: str(body.utmSource, 80),
+    utmMedium: str(body.utmMedium, 80),
+    utmCampaign: str(body.utmCampaign, 120),
+    utmTerm: str(body.utmTerm, 120),
+    gclid: str(body.gclid, 120),
   };
 
   // Always log a structured record. Even in a total delivery failure this
@@ -199,7 +216,7 @@ export async function POST(request) {
     JSON.stringify({ ...data, ...meta, highIntent: isHighIntent(data) })
   );
 
-  const flag = isHighIntent(data) ? "[QUALIFIED] " : "";
+  const flag = isHighIntent(data) ? "[HIGH INTENT] " : "";
   const subject = `${flag}New lead: ${data.projectType} - ${data.fullName}`;
 
   const toAddress = (process.env.LEAD_TO_EMAIL || DEFAULT_TO).trim();

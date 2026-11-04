@@ -10,7 +10,7 @@
 // to /api/lead. It never navigates away from the site except to our own
 // thank-you page.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -24,6 +24,45 @@ import {
 } from "../lib/leads";
 import "./lead-form.css";
 
+
+// First-touch attribution, kept for the session. Read once on mount so a lead
+// that lands on an ad, browses three pages and then converts still reports the
+// ad - not "/quote". sessionStorage keeps it per-tab and per-visit; nothing
+// here is personal data, and none of it goes to Analytics.
+const ATTR_KEY = "lx_attr";
+
+function readAttribution() {
+  if (typeof window === "undefined") return {};
+  try {
+    const saved = window.sessionStorage.getItem(ATTR_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch {}
+  const q = new URLSearchParams(window.location.search);
+  const attr = {
+    landingPage: window.location.pathname + window.location.search,
+    referrer: document.referrer || "",
+    utmSource: q.get("utm_source") || "",
+    utmMedium: q.get("utm_medium") || "",
+    utmCampaign: q.get("utm_campaign") || "",
+    utmTerm: q.get("utm_term") || "",
+    gclid: q.get("gclid") || "",
+  };
+  try {
+    window.sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr));
+  } catch {}
+  return attr;
+}
+
+// Maps a ?service= value from a page CTA onto one of our project types.
+const SERVICE_PRESELECT = {
+  "custom-home": "Custom home",
+  "build-on-lot": "Build on my lot",
+  adu: "ADU / mother-in-law suite",
+  multifamily: "Duplex / small multifamily",
+  commercial: "Commercial build-out",
+  industrial: "Industrial / warehouse / lab",
+};
+
 function track(eventName, params = {}) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
     window.gtag("event", eventName, params);
@@ -36,11 +75,21 @@ export default function LeadForm({ variant = "full", sourcePage = "website" }) {
   const startedRef = useRef(false);
   const errorRef = useRef(null);
 
-  const [status, setStatus] = useState("idle"); // idle | submitting | error
+  const [status, setStatus] = useState("idle"); // idle | submitting | error | done
+  const [preselect, setPreselect] = useState("");
+  const attrRef = useRef(null);
+  const submittedRef = useRef(false);
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
   const isFull = variant === "full";
+
+  useEffect(() => {
+    attrRef.current = readAttribution();
+    const q = new URLSearchParams(window.location.search);
+    const wanted = SERVICE_PRESELECT[q.get("service") || ""];
+    if (wanted) setPreselect(wanted);
+  }, []);
 
   function handleFirstInteraction() {
     if (startedRef.current) return;
@@ -50,7 +99,9 @@ export default function LeadForm({ variant = "full", sourcePage = "website" }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (status === "submitting") return;
+    // A second submit after a successful one - back button, double tap on a
+    // slow connection - would send a second email and a second generate_lead.
+    if (status === "submitting" || submittedRef.current) return;
 
     setStatus("submitting");
     setFormError("");
@@ -60,6 +111,8 @@ export default function LeadForm({ variant = "full", sourcePage = "website" }) {
     const payload = Object.fromEntries(formData.entries());
     payload.renderedAt = renderedAt.current;
     payload.sourcePage = sourcePage;
+    payload.variant = variant;
+    Object.assign(payload, attrRef.current || readAttribution());
 
     try {
       const response = await fetch("/api/lead", {
@@ -71,6 +124,7 @@ export default function LeadForm({ variant = "full", sourcePage = "website" }) {
       const result = await response.json().catch(() => ({}));
 
       if (response.ok && result.ok) {
+        submittedRef.current = true;
         track("generate_lead", {
           form_variant: variant,
           source_page: sourcePage,
@@ -162,15 +216,30 @@ export default function LeadForm({ variant = "full", sourcePage = "website" }) {
           <FieldError name="phone" />
         </div>
         <div className="lf-field">
-          <label htmlFor="projectArea">Project address or area</label>
-          <input {...fieldProps("projectArea")} type="text" placeholder="Neighborhood, city, or lot address" />
+          <label htmlFor="projectArea">
+            Project city or ZIP {isFull && <span className="lf-req">*</span>}
+          </label>
+          <input
+            {...fieldProps("projectArea")}
+            type="text"
+            required={isFull}
+            placeholder="San Antonio, Boerne, 78202&hellip;"
+          />
           <FieldError name="projectArea" />
         </div>
       </div>
 
       <div className="lf-field">
         <label htmlFor="projectType">What are you planning to build? <span className="lf-req">*</span></label>
-        <select {...fieldProps("projectType")} required defaultValue="">
+        {/* Preselected from a service-page CTA (?service=). It is a normal
+            select - the visitor can change it to anything in the list. `key`
+            forces a remount once the query string has been read on mount. */}
+        <select
+          {...fieldProps("projectType")}
+          required
+          key={preselect || "none"}
+          defaultValue={preselect || ""}
+        >
           <option value="" disabled>Select a project type</option>
           {PROJECT_TYPES.map((option) => (
             <option key={option} value={option}>{option}</option>
@@ -194,18 +263,22 @@ export default function LeadForm({ variant = "full", sourcePage = "website" }) {
 
           <div className="lf-row">
             <div className="lf-field">
-              <label htmlFor="budget">Approximate construction budget</label>
-              <select {...fieldProps("budget")} defaultValue="">
-                <option value="">Select a range</option>
+              <label htmlFor="budget">
+                Approximate construction budget <span className="lf-req">*</span>
+              </label>
+              <select {...fieldProps("budget")} required defaultValue="">
+                <option value="" disabled>Select a range</option>
                 {BUDGETS.map((option) => (
                   <option key={option} value={option}>{option}</option>
                 ))}
               </select>
             </div>
             <div className="lf-field">
-              <label htmlFor="timeline">Desired start</label>
-              <select {...fieldProps("timeline")} defaultValue="">
-                <option value="">Select one</option>
+              <label htmlFor="timeline">
+                Desired start <span className="lf-req">*</span>
+              </label>
+              <select {...fieldProps("timeline")} required defaultValue="">
+                <option value="" disabled>Select one</option>
                 {TIMELINES.map((option) => (
                   <option key={option} value={option}>{option}</option>
                 ))}
@@ -286,7 +359,7 @@ export default function LeadForm({ variant = "full", sourcePage = "website" }) {
 
       <p className="lf-alt">
         Prefer to talk now? Call or text{" "}
-        <a href="tel:+12542902482" onClick={() => track("click_to_call", { source_page: sourcePage })}>
+        <a href="tel:+12542902482" data-call-tracked="self" onClick={() => track("click_to_call", { source_page: sourcePage })}>
           (254) 290-2482
         </a>
         .

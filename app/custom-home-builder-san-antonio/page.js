@@ -36,7 +36,7 @@ export const metadata = {
   alternates: { canonical: "/custom-home-builder-san-antonio" },
   title: "Custom Home Builder San Antonio",
   description:
-    "Luxterra Builders designs and builds custom homes in San Antonio and nearby areas with clear budgets, realistic schedules, and owner-level communication.",
+    "Plan a custom home in San Antonio with Luxterra Builders. Explore construction pricing, completed projects and the next steps for building on your lot.",
 };
 
 export default function CustomHomeBuilderSanAntonioPage() {
@@ -49,7 +49,7 @@ export default function CustomHomeBuilderSanAntonioPage() {
         <div className="custom-home-hero-copy">
           <p className="custom-home-kicker">San Antonio Custom Home Builder</p>
 
-          <h1>Build a custom home with a team that thinks like an owner.</h1>
+          <h1>Custom Home Builder in San Antonio</h1>
 
           <p>
             Luxterra Builders helps homeowners and investors plan and build
@@ -58,8 +58,8 @@ export default function CustomHomeBuilderSanAntonioPage() {
           </p>
 
           <div className="custom-home-actions">
-            <a href="/quote" className="custom-home-btn custom-home-btn-primary">
-              Request a Free Consultation
+            <a href="/quote?service=custom-home" className="custom-home-btn custom-home-btn-primary">
+              Discuss My Lot &amp; Home Budget
             </a>
             <a href="tel:+12542902482" className="custom-home-btn custom-home-btn-secondary">
               Call (254) 290-2482
@@ -200,7 +200,11 @@ export default function CustomHomeBuilderSanAntonioPage() {
             house costs different amounts on different lots &mdash; site work,
             foundation requirements and utility runs all move with the property.
             We would rather price your actual site than defend a headline
-            number. <Link href="/faq">More answers on cost and timeline &rarr;</Link>
+            number. If you already own land, or are weighing two lots, the{" "}
+            <Link href="/build-on-your-lot">build on your lot page</Link>{" "}
+            covers what we check on a site and why two lots at the same price
+            can be far apart once the site work is priced.{" "}
+            <Link href="/faq">More answers on cost and timeline &rarr;</Link>
           </p>
         </div>
       </section>
@@ -313,8 +317,8 @@ export default function CustomHomeBuilderSanAntonioPage() {
         </div>
 
         <div className="custom-home-actions">
-          <a href="/quote" className="custom-home-btn custom-home-btn-primary">
-            Request a Free Consultation
+          <a href="/quote?service=custom-home" className="custom-home-btn custom-home-btn-primary">
+            Discuss My Lot &amp; Home Budget
           </a>
           <a href="tel:+12542902482" className="custom-home-btn custom-home-btn-secondary">
             Call (254) 290-2482

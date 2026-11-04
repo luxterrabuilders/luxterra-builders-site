@@ -39,6 +39,7 @@ export const TIMELINES = [
   "3 - 6 months",
   "6 - 12 months",
   "More than 12 months",
+  "Not sure yet",
 ];
 
 export const FINANCING = [
@@ -61,11 +62,11 @@ export const FIELDS = [
   { name: "fullName", label: "Full name", required: true, maxLength: 120 },
   { name: "email", label: "Email", required: true, maxLength: 200 },
   { name: "phone", label: "Phone", required: true, maxLength: 40 },
-  { name: "projectArea", label: "Project address or area", required: false, maxLength: 200 },
+  { name: "projectArea", label: "Project city or ZIP", required: false, requiredIn: ["full"], maxLength: 200 },
   { name: "projectType", label: "Project type", required: true, options: PROJECT_TYPES },
   { name: "lotStatus", label: "Lot status", required: false, options: LOT_STATUS },
-  { name: "budget", label: "Approximate budget", required: false, options: BUDGETS },
-  { name: "timeline", label: "Desired start", required: false, options: TIMELINES },
+  { name: "budget", label: "Approximate budget", required: false, requiredIn: ["full"], options: BUDGETS },
+  { name: "timeline", label: "Desired start", required: false, requiredIn: ["full"], options: TIMELINES },
   { name: "financing", label: "Financing status", required: false, options: FINANCING },
   { name: "plans", label: "Plans available", required: false, options: PLANS },
   { name: "preferredContact", label: "Preferred contact method", required: false, options: CONTACT_METHODS },
@@ -79,7 +80,7 @@ function digitsOnly(value) {
   return (value || "").replace(/\D/g, "");
 }
 
-export function validateLead(raw) {
+export function validateLead(raw, variant = "short") {
   const errors = {};
   const data = {};
 
@@ -96,7 +97,11 @@ export function validateLead(raw) {
       continue;
     }
 
-    if (field.required && !value) {
+    const isRequired =
+      field.required ||
+      (Array.isArray(field.requiredIn) && field.requiredIn.includes(variant));
+
+    if (isRequired && !value) {
       errors[field.name] = `${field.label} is required.`;
       continue;
     }
@@ -135,6 +140,33 @@ export function isHighIntent(data) {
   return [ownsLot, funded, soon].filter(Boolean).length >= 2;
 }
 
+
+// Where the lead came from, in words. Attribution is useless sitting in a log
+// nobody reads - it belongs in the email next to the phone number, so the
+// source is known at the moment someone decides whether to call back.
+export function attributionLine(meta = {}) {
+  const parts = [];
+  if (meta.utmSource) {
+    parts.push(
+      [meta.utmSource, meta.utmMedium].filter(Boolean).join(" / ") +
+        (meta.utmCampaign ? ` (${meta.utmCampaign})` : "")
+    );
+  } else if (meta.gclid) {
+    parts.push("Google Ads click");
+  } else if (meta.referrer) {
+    try {
+      const host = new URL(meta.referrer).hostname.replace(/^www\./, "");
+      parts.push(/google\./.test(host) ? `Google (${host})` : host);
+    } catch {
+      parts.push(meta.referrer);
+    }
+  } else {
+    parts.push("Direct or unknown");
+  }
+  if (meta.landingPage) parts.push(`landed on ${meta.landingPage}`);
+  return parts.join(" \u00b7 ");
+}
+
 function escapeHtml(value) {
   return String(value || "")
     .replace(/&/g, "&amp;")
@@ -160,6 +192,9 @@ export function leadToHtml(data, meta = {}) {
   <p style="margin:0 0 18px;color:#6b7280;font-size:13px;">Submitted ${escapeHtml(
     meta.submittedAt || ""
   )} from ${escapeHtml(meta.sourcePage || "the website")}</p>
+  <p style="margin:0 0 18px;color:#6b7280;font-size:13px;">Source: ${escapeHtml(
+    attributionLine(meta)
+  )}</p>
   <table style="border-collapse:collapse;width:100%;">${rows}</table>
   <p style="margin:20px 0 0;color:#6b7280;font-size:12px;">Reply directly to this email to reach ${escapeHtml(
     data.fullName
@@ -174,6 +209,7 @@ export function leadToText(data, meta = {}) {
   return [
     "New website lead",
     `Submitted ${meta.submittedAt || ""} from ${meta.sourcePage || "the website"}`,
+    `Source: ${attributionLine(meta)}`,
     "",
     ...lines,
   ].join("\n");

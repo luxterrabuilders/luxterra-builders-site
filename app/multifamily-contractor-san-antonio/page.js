@@ -27,9 +27,9 @@ const FAQS = [
 
 export const metadata = {
   alternates: { canonical: "/multifamily-contractor-san-antonio" },
-  title: "Multifamily Contractor San Antonio",
+  title: "Duplex & Multifamily Builder San Antonio",
   description:
-    "Duplexes, small multifamily, ADUs and investment-focused residential builds in San Antonio. Luxterra Builders works with investors and owners.",
+    "Planning duplexes or small multifamily in San Antonio? Discuss your lot, unit count, construction budget and plans with Luxterra Builders.",
 };
 
 export default function MultifamilyContractorSanAntonioPage() {
@@ -42,7 +42,7 @@ export default function MultifamilyContractorSanAntonioPage() {
         <div className="multifamily-hero-copy">
           <p className="multifamily-kicker">San Antonio Multifamily Contractor</p>
 
-          <h1>Multifamily projects built with investor-level thinking.</h1>
+          <h1>Duplex &amp; Small Multifamily Construction in San Antonio</h1>
 
           <p>
             Luxterra Builders helps investors, developers, and property owners
@@ -53,10 +53,10 @@ export default function MultifamilyContractorSanAntonioPage() {
 
           <div className="multifamily-actions">
             <a
-              href="/quote"
+              href="/quote?service=multifamily"
               className="multifamily-btn multifamily-btn-primary"
             >
-              Request a Free Consultation
+              Review My Multifamily Project
             </a>
             <a
               href="tel:+12542902482"
@@ -199,10 +199,16 @@ export default function MultifamilyContractorSanAntonioPage() {
           <p className="multifamily-section-label">Project proof</p>
           <h2>Kings Modern Residence: Custom home + ADU</h2>
           <p>
-            Kings Modern Residence includes a dedicated ADU / mother-in-law suite
-            designed for flexibility and long-term property value. It shows how
-            secondary living space can support family use, guest space, or
-            future rental potential.
+            A 1,358 sq ft custom home and a fully independent 433 sq ft ADU on
+            one San Antonio lot, finished in 2024. The ADU is one bedroom and
+            one full bathroom with its own kitchen and its own entrance. Both
+            units operate as short-term rentals today.
+          </p>
+          <p className="multifamily-proof-note">
+            To be clear about what this is: a single-family home with a detached
+            ADU, not a duplex or a fourplex. We include it because the build
+            question is the same one &mdash; two independent dwellings on one
+            lot, two kitchens, two services, one set of approvals.
           </p>
           <a
             href="/projects/kings-modern-residence"
@@ -214,20 +220,50 @@ export default function MultifamilyContractorSanAntonioPage() {
 
         <div className="multifamily-featured-images">
           <Image
-            src="/kings-27.jpg"
-            alt="ADU exterior at Kings Modern Residence"
+            src="/kings-32.jpg"
+            alt="Interior of a 433 square foot ADU in San Antonio, sleeping area opening onto its own kitchen"
             width={1600}
             height={1066}
             sizes="(max-width: 900px) 100vw, 50vw"
           />
           <Image
-            src="/kings-31.jpg"
-            alt="Interior space at Kings Modern Residence ADU"
+            src="/kings-29.jpg"
+            alt="ADU kitchen with white cabinetry, stainless range and a navy accent wall, San Antonio"
             width={1600}
             height={1066}
             sizes="(max-width: 900px) 100vw, 50vw"
           />
         </div>
+      </section>
+
+      <section className="multifamily-section multifamily-intake">
+        <div className="multifamily-section-header">
+          <p className="multifamily-section-label">Before we price your project</p>
+          <h2>What we need to give you a real number.</h2>
+          <p>
+            We can start a conversation with none of this. We can only price a
+            project with most of it. If you have some and not the rest, send
+            what you have &mdash; the gaps are usually the first thing worth
+            talking about.
+          </p>
+        </div>
+
+        <ul className="multifamily-intake-list">
+          <li><strong>Property address or target area.</strong> Jurisdiction decides the review path, and that drives the schedule more than the building does.</li>
+          <li><strong>Proposed unit count and approximate size.</strong> Even a rough number of units and square feet per unit.</li>
+          <li><strong>Lot ownership.</strong> Owned, under contract, or still looking.</li>
+          <li><strong>Available plans.</strong> A full set, a sketch, a floor plan off the internet, or nothing yet.</li>
+          <li><strong>Construction budget.</strong> A range is fine. It tells us quickly whether the project you are describing and the number you have in mind line up.</li>
+          <li><strong>Financing stage and desired start.</strong> Cash, approved construction loan, in application, or not started.</li>
+        </ul>
+
+        <p className="multifamily-intake-note">
+          What we cannot tell you up front: whether your lot will be approved for
+          the unit count you want, what the project will return, or a guaranteed
+          price before anyone has seen the site. Zoning and platting are decided
+          by the city, not by us, and any builder who promises you otherwise on a
+          first call is guessing.
+        </p>
       </section>
 
       {/* FAQ */}
@@ -260,10 +296,10 @@ export default function MultifamilyContractorSanAntonioPage() {
 
         <div className="multifamily-actions">
           <a
-            href="/quote"
+            href="/quote?service=multifamily"
             className="multifamily-btn multifamily-btn-primary"
           >
-            Request a Free Consultation
+            Review My Multifamily Project
           </a>
           <a
             href="tel:+12542902482"

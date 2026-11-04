@@ -27,7 +27,7 @@ export default function MobileActionBar() {
 
   return (
     <div className="mab" role="region" aria-label="Contact Luxterra Builders">
-      <a className="mab-call" href={PHONE_HREF} onClick={trackCall}>
+      <a className="mab-call" href={PHONE_HREF} data-call-tracked="self" onClick={trackCall}>
         <span aria-hidden="true" className="mab-icon">&#9990;</span>
         Call now
         <span className="mab-sub">{PHONE_DISPLAY}</span>

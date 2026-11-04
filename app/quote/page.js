@@ -4,12 +4,12 @@ import LeadForm from "../components/LeadForm";
 import "./quote.css";
 
 export const metadata = {
-  title: "Request a Free Consultation",
+  title: "Construction Consultation in San Antonio",
   description:
-    "Tell Luxterra Builders about your custom home, commercial, or multifamily project and get a free consultation and budget range.",
+    "Discuss your construction project, location, budget and timeline with Luxterra Builders. Request a consultation in San Antonio and nearby areas.",
   alternates: { canonical: "/quote" },
   openGraph: {
-    title: "Request a Free Consultation | Luxterra Builders",
+    title: "Construction Consultation in San Antonio | Luxterra Builders",
     description:
       "Share your plans, budget, or a rough idea. We'll tell you what's realistic to build in San Antonio and what it takes.",
     url: "/quote",
@@ -24,11 +24,11 @@ export default function QuotePage() {
           {/* LEFT: COPY */}
           <div className="quote-copy">
             <p className="quote-kicker">REQUEST A CONSULTATION</p>
-            <h1>Tell us about your project.</h1>
+            <h1>Let&apos;s review your project, site and budget.</h1>
             <p className="quote-intro">
-              Whether you&apos;re planning a custom home, an industrial facility, or a
-              commercial build-out, Luxterra Builders manages the entire process&mdash;from
-              planning and permitting to final punch list.
+              Tell us where you plan to build and what you have in mind. We&apos;ll
+              follow up within one business day to discuss fit and next steps.
+              No plans yet? You can still get started.
             </p>
 
             <ul className="quote-bullets">
