@@ -30,7 +30,7 @@ linkLabel: "Learn more about custom homes →"
   {
     id: "commercial-industrial",
     label: "Commercial & Industrial",
-    image: "/industrial-services-01.png",
+    image: "/industrial-services-01.jpg",
     imageAlt: "Industrial or lab space built by Luxterra Builders",
     intro:
       "Offices, warehouses, labs, and tenant build-outs focused on function, safety, and future expansion.",

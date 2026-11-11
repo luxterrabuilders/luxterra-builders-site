@@ -154,7 +154,7 @@ export default function HomePage() {
       <article className="home-services-card">
         <div className="home-services-media">
           <Image
-            src="/industrial-services-01.png"
+            src="/industrial-services-01.jpg"
             alt="Industrial or lab build-out by Luxterra Builders"
             width={2500}
             height={1666}

@@ -10,13 +10,24 @@ export const metadata = {
     "High-performance industrial lab and flex space build-out with durable finishes, organized circulation, and equipment-ready infrastructure.",
 };
 
-const labImages = [
-  "/industrial-01.jpg",
-  "/industrial-02.jpg",
-  "/industrial-03.jpg",
-  "/industrial-04.jpg",
-  "/industrial-05.jpg",
+const PHOTOS = [
+  { src: "/industrial-01.jpg", alt: "Industrial lab and flex building at dusk, San Antonio, with a two-storey glazed office corner", w: 2000, h: 1332, group: "The building" },
+  { src: "/industrial-06.jpg", alt: "Corner entry of the industrial building at dusk, offices lit above the warehouse", w: 2000, h: 1333, group: "The building" },
+  { src: "/industrial-02.jpg", alt: "Cleanroom corridor with glazed partitions and sealed flooring", w: 2000, h: 1333, group: "Lab and cleanroom" },
+  { src: "/industrial-13.jpg", alt: "White corridor serving the cleanroom suites, with sealed floor and fire protection", w: 2000, h: 1333, group: "Lab and cleanroom" },
+  { src: "/industrial-03.jpg", alt: "Lab workstations under linear lighting with built-in benching", w: 2000, h: 1333, group: "Lab and cleanroom" },
+  { src: "/industrial-07.jpg", alt: "Analytical lab with bench runs and overhead extraction arms", w: 2000, h: 1333, group: "Lab and cleanroom" },
+  { src: "/industrial-08.jpg", alt: "Instrument lab with a gas cylinder rack and bench-mounted equipment", w: 2000, h: 1333, group: "Lab and cleanroom" },
+  { src: "/industrial-09.jpg", alt: "Fume hoods alongside an emergency eyewash and safety shower station", w: 2000, h: 1333, group: "Lab and cleanroom" },
+  { src: "/industrial-04.jpg", alt: "Run of fume hoods with chemical storage cabinetry", w: 2000, h: 1331, group: "Lab and cleanroom" },
+  { src: "/industrial-10.jpg", alt: "Fume hood bay with laboratory cabinetry and bench storage", w: 2000, h: 1333, group: "Lab and cleanroom" },
+  { src: "/industrial-14.jpg", alt: "Lab space with process equipment and an overhead extraction arm", w: 2000, h: 1333, group: "Lab and cleanroom" },
+  { src: "/industrial-11.jpg", alt: "Clean production room with stainless process and packaging equipment", w: 2000, h: 1333, group: "Production and structure" },
+  { src: "/industrial-05.jpg", alt: "Production line with conveyor and bagging equipment in the warehouse", w: 2000, h: 1332, group: "Production and structure" },
+  { src: "/industrial-12.jpg", alt: "Structural steel mezzanine and stair inside the warehouse volume", w: 2000, h: 1333, group: "Production and structure" },
 ];
+
+const GROUPS = ["The building", "Lab and cleanroom", "Production and structure"];
 
 export default function IndustrialLabPage() {
   return (
@@ -70,26 +81,24 @@ export default function IndustrialLabPage() {
         </section>
 
         {/* GALLERY */}
-        <section className="project-detail-gallery">
-          <h2 className="project-detail-heading">Project photos</h2>
-          <p className="project-detail-gallery-intro">
-            A closer look at the lab layout, finishes, and details.
-          </p>
-
-          <div className="project-detail-gallery-grid">
-            {labImages.map((src, index) => (
-              <figure key={src} className="project-detail-gallery-item">
-                <Image
-                  src={src}
-                  alt={`Advanced Industrial Lab – photo ${index + 1}`}
-                  width={2000}
-                  height={1500}
-                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                />
-              </figure>
-            ))}
-          </div>
-        </section>
+        {GROUPS.map((group) => (
+          <section className="project-detail-gallery" key={group}>
+            <h2 className="project-detail-heading">{group}</h2>
+            <div className="project-detail-gallery-grid">
+              {PHOTOS.filter((photo) => photo.group === group).map((photo) => (
+                <figure key={photo.src} className="project-detail-gallery-item">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.w}
+                    height={photo.h}
+                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  />
+                </figure>
+              ))}
+            </div>
+          </section>
+        ))}
 
         {/* CTA */}
         <section className="project-detail-cta">
@@ -101,8 +110,8 @@ export default function IndustrialLabPage() {
               needs and passes inspection the first time.
             </p>
             <div className="project-detail-cta-actions">
-              <a href="/quote" className="lp-btn lp-btn-primary">
-                Request a Free Consultation
+              <a href="/quote?service=industrial" className="lp-btn lp-btn-primary">
+                Discuss My Build-Out
               </a>
               <a href="tel:+12542902482" className="lp-phone">
                 Call (254) 290-2482
