@@ -147,10 +147,16 @@ body {
 }
 
 /* HERO */
+/* Legacy hero rules from the light-theme version of this site.
+   home.css owns the hero now. These were still winning where they were more
+   specific than the real rules:
+     .hero-text h1  (0,1,1) beat .hero-title (0,1,0) and forced a fixed 38px
+     .hero-text p   (0,1,1) beat .hero-kicker / .hero-sub and forced #444,
+                    which is why the hero text read dark grey on the photo
+   The border-bottom also leaked a light 1px line under the hero. Only the
+   layout rule below is still referenced, so only it survives. */
 .hero {
   padding: 70px 20px;
-  background: white;
-  border-bottom: 1px solid #ddd;
 }
 
 .hero-container {
@@ -163,23 +169,6 @@ body {
 
 .hero-text {
   flex: 1;
-}
-
-.hero-text h1 {
-  font-size: 38px;
-  margin-bottom: 15px;
-  line-height: 1.2;
-}
-
-.hero-text h1 span {
-  color: #008060;
-}
-
-.hero-text p {
-  font-size: 16px;
-  color: #444;
-  line-height: 1.5;
-  margin-bottom: 20px;
 }
 
 .hero-buttons {
