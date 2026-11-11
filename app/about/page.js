@@ -153,6 +153,22 @@ export default function AboutPage() {
             so all of it was replaced, panels included. That is what the phrase
             is supposed to mean.
           </p>
+
+          {/* The page's headline is "the builder you'll actually be working
+              with". This is that claim as a photograph rather than a sentence:
+              Christian on a finished commercial job, not a stock portrait. */}
+          <figure className="about-meaning-photo">
+            <Image
+              src="/christian-hernandez-dietrich-lab.jpg"
+              alt="Christian Hernandez outside a completed industrial and lab build-out in San Antonio at dusk"
+              width={2000}
+              height={1333}
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+            <figcaption>
+              Christian at the Dietrich Road lab build-out, San Antonio.
+            </figcaption>
+          </figure>
         </div>
         <div>
           <h2>A family business</h2>

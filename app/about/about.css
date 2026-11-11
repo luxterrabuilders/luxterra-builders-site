@@ -110,3 +110,28 @@
   .about-hero { grid-template-columns: 1fr; gap: 26px; }
   .about-hero-photo { max-width: 260px; }
 }
+
+/* ---------- Owner-level photo ----------
+   Sits inside the "What owner-level means" column, so it reads as evidence for
+   that section rather than decoration. */
+
+.about-meaning-photo {
+  margin: 1.5rem 0 0;
+}
+
+.about-meaning-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.about-meaning-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}

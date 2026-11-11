@@ -13,6 +13,7 @@ export const metadata = {
 const PHOTOS = [
   { src: "/industrial-01.jpg", alt: "Industrial lab and flex building at dusk, San Antonio, with a two-storey glazed office corner", w: 2000, h: 1332, group: "The building" },
   { src: "/industrial-06.jpg", alt: "Corner entry of the industrial building at dusk, offices lit above the warehouse", w: 2000, h: 1333, group: "The building" },
+  { src: "/christian-hernandez-dietrich-lab.jpg", alt: "Christian Hernandez outside the completed industrial and lab build-out at dusk, San Antonio", w: 2000, h: 1333, group: "The building" },
   { src: "/industrial-02.jpg", alt: "Cleanroom corridor with glazed partitions and sealed flooring", w: 2000, h: 1333, group: "Lab and cleanroom" },
   { src: "/industrial-13.jpg", alt: "White corridor serving the cleanroom suites, with sealed floor and fire protection", w: 2000, h: 1333, group: "Lab and cleanroom" },
   { src: "/industrial-03.jpg", alt: "Lab workstations under linear lighting with built-in benching", w: 2000, h: 1333, group: "Lab and cleanroom" },
