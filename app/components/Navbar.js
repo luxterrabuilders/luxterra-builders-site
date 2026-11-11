@@ -74,14 +74,14 @@ export default function Navbar() {
             </Link>
           ))}
           <Link href="/quote" className="nav-link nav-link-cta">
-            Get a Quote
+            Discuss My Project
           </Link>
         </nav>
 
         {/* Mobile: CTA always visible, links behind a toggle */}
         <div className="nav-mobile-actions">
           <Link href="/quote" className="nav-mobile-cta">
-            Get a Quote
+            Discuss My Project
           </Link>
           <button
             ref={toggleRef}

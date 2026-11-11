@@ -33,7 +33,7 @@ export default function MobileActionBar() {
         <span className="mab-sub">{PHONE_DISPLAY}</span>
       </a>
       <Link className="mab-quote" href="/quote">
-        Request a consultation
+        Discuss My Project
       </Link>
     </div>
   );
