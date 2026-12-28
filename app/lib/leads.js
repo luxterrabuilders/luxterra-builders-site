@@ -141,29 +141,107 @@ export function isHighIntent(data) {
 }
 
 
+// Known sources, matched on hostname, in priority order. The label is what
+// Christian reads in the lead email; the channel is the only part that ever
+// reaches Analytics, because it carries nothing personal.
+//
+// Order matters: gemini.google.com has to be tested before the general
+// google rule, or Gemini traffic gets filed as ordinary search.
+const SOURCE_MAP = [
+  // AI assistants. ChatGPT tags outbound links with utm_source=chatgpt.com
+  // and most of the others send a normal referrer, so both paths are covered
+  // by matching on the same hostnames.
+  [/(^|\.)chatgpt\.com$/, "ChatGPT", "ai_assistant"],
+  [/(^|\.)openai\.com$/, "ChatGPT", "ai_assistant"],
+  [/(^|\.)perplexity\.ai$/, "Perplexity", "ai_assistant"],
+  [/(^|\.)claude\.ai$/, "Claude", "ai_assistant"],
+  [/(^|\.)copilot\.microsoft\.com$/, "Microsoft Copilot", "ai_assistant"],
+  [/(^|\.)gemini\.google\.com$/, "Google Gemini", "ai_assistant"],
+  [/(^|\.)grok\.com$/, "Grok", "ai_assistant"],
+  [/(^|\.)x\.ai$/, "Grok", "ai_assistant"],
+  [/(^|\.)you\.com$/, "You.com", "ai_assistant"],
+
+  // Google's own properties, most specific first.
+  [/(^|\.)maps\.google\./, "Google Maps", "maps"],
+  [/(^|\.)google(\.|$)/, "Google", "search"],
+
+  // Other search.
+  [/(^|\.)bing(\.com)?$/, "Bing", "search"],
+  [/(^|\.)duckduckgo\.com$/, "DuckDuckGo", "search"],
+  [/(^|\.)search\.yahoo\.com$/, "Yahoo", "search"],
+  [/(^|\.)ecosia\.org$/, "Ecosia", "search"],
+
+  // Directories and listings.
+  [/(^|\.)houzz\.com$/, "Houzz", "listing"],
+  [/(^|\.)yelp\.com$/, "Yelp", "listing"],
+  [/(^|\.)bbb\.org$/, "BBB", "listing"],
+  [/(^|\.)angi\.com$/, "Angi", "listing"],
+  [/(^|\.)thumbtack\.com$/, "Thumbtack", "listing"],
+  [/(^|\.)nextdoor\.com$/, "Nextdoor", "listing"],
+
+  // Social.
+  [/(^|\.)facebook(\.com)?$/, "Facebook", "social"],
+  [/(^|\.)instagram(\.com)?$/, "Instagram", "social"],
+  [/(^|\.)linkedin\.com$/, "LinkedIn", "social"],
+  [/(^|\.)youtube\.com$/, "YouTube", "social"],
+  [/(^|\.)t\.co$/, "X / Twitter", "social"],
+];
+
+function hostFrom(value) {
+  if (!value) return "";
+  try {
+    return new URL(value).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    // utm_source is usually a bare token ("chatgpt.com", "newsletter"), not
+    // a URL, so fall back to treating it as one.
+    return String(value)
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, "")
+      .replace(/\/.*$/, "")
+      .replace(/^www\./, "");
+  }
+}
+
+// Turns raw attribution into { label, channel }. Exported because the form
+// sends the channel to Analytics and the email prints the label, and those
+// two must never disagree about what a visit was.
+export function classifySource(meta = {}) {
+  const host = hostFrom(meta.utmSource) || hostFrom(meta.referrer);
+
+  // A paid medium overrides whatever the host says. Google organic and
+  // Google Ads share a hostname, and counting them together would make paid
+  // traffic look free.
+  const paid = /^(cpc|ppc|paid|paidsearch|paid_social)$/i.test(meta.utmMedium || "");
+
+  if (host) {
+    for (const [pattern, label, channel] of SOURCE_MAP) {
+      if (pattern.test(host)) {
+        return { label, channel: paid ? "paid" : channel };
+      }
+    }
+  }
+  if (meta.gclid) return { label: "Google Ads click", channel: "paid" };
+  if (host) return { label: host, channel: paid ? "paid" : "referral" };
+  return { label: "Direct or unknown", channel: "direct" };
+}
+
 // Where the lead came from, in words. Attribution is useless sitting in a log
 // nobody reads - it belongs in the email next to the phone number, so the
 // source is known at the moment someone decides whether to call back.
 export function attributionLine(meta = {}) {
-  const parts = [];
-  if (meta.utmSource) {
-    parts.push(
-      [meta.utmSource, meta.utmMedium].filter(Boolean).join(" / ") +
-        (meta.utmCampaign ? ` (${meta.utmCampaign})` : "")
-    );
-  } else if (meta.gclid) {
-    parts.push("Google Ads click");
-  } else if (meta.referrer) {
-    try {
-      const host = new URL(meta.referrer).hostname.replace(/^www\./, "");
-      parts.push(/google\./.test(host) ? `Google (${host})` : host);
-    } catch {
-      parts.push(meta.referrer);
-    }
-  } else {
-    parts.push("Direct or unknown");
-  }
-  if (meta.landingPage) parts.push(`landed on ${meta.landingPage}`);
+  const { label, channel } = classifySource(meta);
+
+  // Called out explicitly. A lead that came from an AI assistant is worth
+  // knowing about on sight, and it is the one source no analytics report
+  // currently separates out on its own.
+  let first = channel === "ai_assistant" ? label + " (AI assistant)" : label;
+
+  const extra = [meta.utmMedium, meta.utmCampaign].filter(Boolean).join(" / ");
+  if (extra) first += " - " + extra;
+
+  const parts = [first];
+  if (meta.landingPage) parts.push("landed on " + meta.landingPage);
   return parts.join(" \u00b7 ");
 }
 

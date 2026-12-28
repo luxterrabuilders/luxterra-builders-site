@@ -21,37 +21,11 @@ import {
   FINANCING,
   PLANS,
   CONTACT_METHODS,
+  classifySource,
 } from "../lib/leads";
+import { readAttribution } from "../lib/attribution";
 import "./lead-form.css";
 
-
-// First-touch attribution, kept for the session. Read once on mount so a lead
-// that lands on an ad, browses three pages and then converts still reports the
-// ad - not "/quote". sessionStorage keeps it per-tab and per-visit; nothing
-// here is personal data, and none of it goes to Analytics.
-const ATTR_KEY = "lx_attr";
-
-function readAttribution() {
-  if (typeof window === "undefined") return {};
-  try {
-    const saved = window.sessionStorage.getItem(ATTR_KEY);
-    if (saved) return JSON.parse(saved);
-  } catch {}
-  const q = new URLSearchParams(window.location.search);
-  const attr = {
-    landingPage: window.location.pathname + window.location.search,
-    referrer: document.referrer || "",
-    utmSource: q.get("utm_source") || "",
-    utmMedium: q.get("utm_medium") || "",
-    utmCampaign: q.get("utm_campaign") || "",
-    utmTerm: q.get("utm_term") || "",
-    gclid: q.get("gclid") || "",
-  };
-  try {
-    window.sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr));
-  } catch {}
-  return attr;
-}
 
 // Maps a ?service= value from a page CTA onto one of our project types.
 const SERVICE_PRESELECT = {
@@ -128,6 +102,9 @@ export default function LeadForm({ variant = "full", sourcePage = "website" }) {
         track("generate_lead", {
           form_variant: variant,
           source_page: sourcePage,
+          // Channel only ("ai_assistant", "search", "direct"...). Never the
+          // referring URL, which can carry a query a visitor typed.
+          lead_source: classifySource(attrRef.current || {}).channel,
           project_type: payload.projectType || "",
           lot_status: payload.lotStatus || "",
         });
