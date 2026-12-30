@@ -39,6 +39,27 @@
   color: #d1d5db;
 }
 
+/* GROUPS - built work and design concepts are shown apart, so a rendering
+   is never read as a finished house. */
+.projects-group {
+  margin-bottom: 56px;
+}
+
+.projects-group-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.45rem;
+  color: #f9fafb;
+  margin: 0 0 6px;
+}
+
+.projects-group-blurb {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 60ch;
+  margin: 0 0 24px;
+}
+
 /* GRID */
 .projects-grid {
   display: grid;

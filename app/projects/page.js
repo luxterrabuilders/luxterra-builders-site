@@ -6,14 +6,28 @@ import Breadcrumbs from "../components/Breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/projects" },
-  title: "Completed Projects in San Antonio",
+  title: "Our Projects in San Antonio",
   description:
-    "A curated look at Luxterra’s recent custom homes, commercial spaces, and multifamily projects built like long-term assets.",
+    "Custom homes, renovations and industrial build-outs Luxterra has completed in San Antonio, plus design concepts available to build on your lot.",
 };
+
+const SECTIONS = [
+  {
+    status: "built",
+    heading: "Built and finished",
+    blurb: "Projects Luxterra has completed. Every photograph on these pages is of the finished work.",
+  },
+  {
+    status: "concept",
+    heading: "Design concepts, not yet built",
+    blurb: "Designs we have drawn and costed but not yet constructed. The images are 3D renderings, not photographs. Any of these can be built on your lot.",
+  },
+];
 
 const projects = [
   {
     slug: "dignowity-hill-historic-renovation",
+    status: "built",
     tag: "Historic Renovation + Custom Pool & Spa",
     title: "Dignowity Hill Historic Renovation",
     location: "San Antonio, TX",
@@ -27,6 +41,7 @@ const projects = [
 
   {
     slug: "kings-modern-residence",
+    status: "built",
     tag: "Custom Home",
     title: "Kings Modern Residence",
     location: "San Antonio, TX",
@@ -40,6 +55,7 @@ const projects = [
 
   {
     slug: "burnet-home",
+    status: "concept",
     tag: "Design Concept — Available to Build",
     title: "Burnet Rooftop Residence",
     location: "San Antonio, TX",
@@ -53,6 +69,7 @@ const projects = [
 
     {
     slug: "industrial-lab",
+    status: "built",
     tag: "Industrial",
     title: "Advanced Industrial Lab",
     location: "San Antonio, TX",
@@ -78,14 +95,24 @@ export default function ProjectsPage() {
           <p className="projects-kicker">Project Gallery</p>
           <h1 className="projects-title">Recent Luxterra projects.</h1>
           <p className="projects-lede">
-            A closer look at the custom homes, commercial spaces, and industrial
-            projects we&apos;ve delivered around San Antonio.
+            Work we have completed around San Antonio, and design concepts that
+            are drawn but not yet built. The two are kept apart below so there
+            is never any question which is which.
           </p>
         </header>
 
-        {/* GRID */}
-<section className="projects-grid">
-  {projects.map((project) => (
+        {/* GRID - built work first, concepts clearly separated below. A
+            rendering sitting in the same grid as finished houses reads as a
+            finished house, however the card is labelled. */}
+{SECTIONS.map(({ heading, blurb, status }) => {
+  const group = projects.filter((p) => p.status === status);
+  if (!group.length) return null;
+  return (
+  <section key={status} className="projects-group">
+    <h2 className="projects-group-title">{heading}</h2>
+    <p className="projects-group-blurb">{blurb}</p>
+    <div className="projects-grid">
+  {group.map((project) => (
     <article key={project.slug} className="projects-card">
       <Link href={`/projects/${project.slug}`} className="projects-card-link">
         <div className="projects-card-image-wrap">
@@ -107,7 +134,10 @@ export default function ProjectsPage() {
       </Link>
     </article>
   ))}
-</section>
+    </div>
+  </section>
+  );
+})}
 
       </div>
     </main>

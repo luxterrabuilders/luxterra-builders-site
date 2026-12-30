@@ -354,7 +354,8 @@ export default function HomePage() {
         Turn-key process from early planning and permits to final punch list.
       </li>
       <li>
-        Clear budgets up front, documented change orders, and no surprise costs.
+        Clear budgets up front, and change orders documented and priced
+        before the work happens — not discovered on an invoice afterwards.
       </li>
       <li>
         Weekly updates so you always know what&apos;s happening on site.

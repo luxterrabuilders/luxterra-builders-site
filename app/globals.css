@@ -69,6 +69,21 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Links in body copy that no component styles.
+   a:not([class]) matches ONLY links with no class attribute at all, so it
+   can never touch a button - every button here carries a class. It is placed
+   high in this file deliberately: it ties on specificity with descendant
+   rules like .site-footer a and .cta-area a, and on a tie the later rule
+   wins, so every component keeps control of its own links.
+
+   Without it these links fall through to the browser's own #0000EE, which
+   measures 2.15:1 against our #020617 background - unreadable. The
+   "More about us" link on the homepage was rendering exactly that way.
+   Gold measures 13.2:1 on the same background. */
+a:not([class]) {
+  color: #facc15;
+}
+
 /* NAVBAR */
 .navbar {
   width: 100%;

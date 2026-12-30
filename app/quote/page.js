@@ -33,7 +33,7 @@ export default function QuotePage() {
 
             <ul className="quote-bullets">
               <li>Custom homes, ADUs, multifamily, commercial and industrial work across San Antonio.</li>
-              <li>Clear budgets, documented change orders, no surprise costs.</li>
+              <li>Clear budgets, and change orders priced before the work happens.</li>
               <li>You work directly with the builder, with weekly updates.</li>
             </ul>
 

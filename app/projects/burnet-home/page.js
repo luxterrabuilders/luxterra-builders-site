@@ -79,7 +79,7 @@ export default function BurnetRooftopResidencePage() {
             </div>
 
             <div className="project-detail-copy-list">
-              <h3>What Luxterra delivered</h3>
+              <h3>What the design package covers</h3>
               <ul>
                 <li>
                   Full 3D design package with exterior and interior renderings.
